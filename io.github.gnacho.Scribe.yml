@@ -10,6 +10,19 @@ finish-args:
   - --socket=fallback-x11
   - --socket=wayland
   - --device=dri
+  - --filesystem=host
+  # A document opens wherever it lives, and that means the whole disk.
+  #
+  # Without this, a document the app has no filesystem access to arrives
+  # through the document portal, as a lone file in a directory of its own
+  # under /run/user/<uid>/doc/<id>/. A picture stored next to it is not
+  # readable from there, so ![alt](images/shot.png) never loads, and mkdir in
+  # that directory returns EPERM, so one cannot be added either. Measured
+  # against this very build.
+  #
+  # An editor that renders images referenced by a relative path needs the
+  # document's folder, not the document alone, and the portal does not give
+  # it. GNOME Text Editor and Apostrophe ask for the same thing.
   # Documents that do not live on this computer. Scribe opens and saves by
   # URI, so with these two the app reaches whatever is already mounted in
   # Files: a network share, an SFTP server, Google Drive.
