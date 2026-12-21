@@ -10,6 +10,15 @@ finish-args:
   - --socket=fallback-x11
   - --socket=wayland
   - --device=dri
+  # Documents that do not live on this computer. Scribe opens and saves by
+  # URI, so with these two the app reaches whatever is already mounted in
+  # Files: a network share, an SFTP server, Google Drive.
+  #
+  # --filesystem=xdg-run/gvfs, the FUSE mount under /run/user/<uid>/gvfs, is
+  # deliberately not requested: that one is for programs that read those
+  # files as plain paths, and this one does not.
+  - --talk-name=org.gtk.vfs.*
+  - --filesystem=xdg-run/gvfsd
 build-options:
   append-path: /usr/lib/sdk/rust-stable/bin
   env:
