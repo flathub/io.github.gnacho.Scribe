@@ -37,15 +37,15 @@ modules:
       - install -Dm644 data/icons/hicolor/symbolic/apps/io.github.gnacho.Scribe-symbolic.svg /app/share/icons/hicolor/symbolic/apps/io.github.gnacho.Scribe-symbolic.svg
       - install -Dm644 data/icons/hicolor/scalable/actions/io.github.gnacho.Scribe-preview-on-symbolic.svg /app/share/icons/hicolor/scalable/actions/io.github.gnacho.Scribe-preview-on-symbolic.svg
       - install -Dm644 data/icons/hicolor/scalable/actions/io.github.gnacho.Scribe-preview-off-symbolic.svg /app/share/icons/hicolor/scalable/actions/io.github.gnacho.Scribe-preview-off-symbolic.svg
-      - install -d /app/share/locale/es/LC_MESSAGES
-      - msgfmt po/es.po -o /app/share/locale/es/LC_MESSAGES/scribe.mo
+      # One catalog per language in po/LINGUAS, as in the app's own manifest.
+      - while read -r lang; do [ -n "$lang" ] || continue; install -d "/app/share/locale/$lang/LC_MESSAGES"; msgfmt --check "po/$lang.po" -o "/app/share/locale/$lang/LC_MESSAGES/scribe.mo"; done < po/LINGUAS
       - install -Dm644 LICENSE /app/share/licenses/io.github.gnacho.Scribe/LICENSE
       - glib-compile-schemas /app/share/glib-2.0/schemas
     sources:
       - type: git
         url: https://github.com/gnacho/scribe
-        tag: v0.4.1
-        commit: fa12bd462b4e80446c68be05573c55fb574a2a67
+        tag: v0.4.2
+        commit: 46dd991f6d5b1baca16231e16e3105732cc9aa4c
         x-checker-data:
           type: git
           tag-pattern: ^v([0-9.]+)$
